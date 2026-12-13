@@ -13,16 +13,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up Haxe
-        uses: krdlab/setup-haxe@v1
-        with:
-          haxe-version: '4.3.7'
-          
-      - name: Fix Neko library path
+      - name: Install Haxe and Neko
         run: |
-          NEKO_LIB="$(find /Users/runner/hostedtoolcache/neko -name libneko.2.dylib | head -n 1)"
-          echo "DYLD_LIBRARY_PATH=$(dirname "$NEKO_LIB")" >> "$GITHUB_ENV"
-
+          brew install haxe neko
+          haxe --version
+          haxelib --version
 
       - name: Install dependencies
         run: |
